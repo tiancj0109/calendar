@@ -1,0 +1,25 @@
+[Unit]
+Description=Calendar Backend Service
+After=network.target
+
+[Service]
+# 修改为您的实际用户，通常是 root 或 www-data
+User=root
+Group=root
+
+# 项目路径
+WorkingDirectory=/var/www/calendar/backend
+
+# 环境变量 (指向虚拟环境的 bin 目录)
+Environment="PATH=/var/www/calendar/backend/venv/bin"
+
+# 启动命令 (使用 waitress)
+# --port=6001: 绑定端口
+# --call app:create_app: 调用工厂函数
+ExecStart=/var/www/calendar/backend/venv/bin/waitress-serve --port=6001 --call app:create_app
+
+# 自动重启
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
